@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { places, mapFor } from "../data/nearby";
+import { photos } from "../data/nearby-photos";
+
+interface Props {
+  lang: "id" | "en";
+  place?: (typeof places)[number];
+}
+const { lang, place } = Astro.props;
+const en = lang === "en";
+const home = en ? "/en/" : "/";
+const directory = en ? "/en/nearby/" : "/sekitar/";
+const other = (en ? "/sekitar/" : "/en/nearby/") + (place ? place.slug + "/" : "");
+const label = en ? "Places to visit from Bengkulu" : "Tempat wisata dari Bengkulu";
+const name = place ? place[lang] : label;
+const detail = place ? (en ? place.detailEn : place.detailId) : (en
+  ? "Start with the old town and waterfront near Fort Marlborough, then plan separate trips to the lakes, waterfalls and southern coast of Bengkulu Province."
+  : "Mulai dari kota lama dan pesisir dekat Benteng Marlborough, lalu rencanakan perjalanan terpisah ke danau, air terjun, dan pesisir selatan Provinsi Bengkulu.");
+const title = place ? name + (en ? " | Bengkulu Visitor Guide" : " | Panduan Wisata Bengkulu") : label;
+const map = place && mapFor(place.id, place.address);
+const photo = place && photos[place.slug];
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site).href;
+const kind = place?.kind;
+const city = place?.address.includes("Kota Bengkulu");
+const transport = kind === "island"
+  ? (en ? "Arrange a boat from Bengkulu and confirm boarding and return with the operator." : "Atur perahu dari Bengkulu dan konfirmasikan titik naik serta penjemputan dengan operator.")
+  : city
+    ? (en ? "From Fort Marlborough, use the map to check the walking approach or give the listed address to your driver." : "Dari Benteng Marlborough, gunakan peta untuk memeriksa rute jalan kaki atau berikan alamat kepada pengemudi.")
+    : (en ? "Plan this as a separate drive from Bengkulu City. Confirm the final approach and return vehicle before leaving." : "Jadwalkan perjalanan terpisah dari Kota Bengkulu. Pastikan akses akhir dan kendaraan pulang sebelum berangkat.");
+const access = kind === "coast"
+  ? (en ? "Use marked public access and follow beach conditions and local notices." : "Gunakan akses publik yang ditandai dan ikuti kondisi pantai serta pengumuman setempat.")
+  : (en ? "Check the entrance and visiting arrangements on the source page or with site staff before travelling." : "Periksa pintu masuk dan ketentuan kunjungan melalui sumber atau petugas sebelum berangkat.");
+const advice = {
+  coast: en ? "Stay above the wash line and use marked exits. A landward viewpoint works well for photographs of the shoreline." : "Tetap di atas batas jangkauan ombak dan gunakan akses keluar yang ditandai. Pilih sisi darat untuk memotret garis pantai.",
+  heritage: en ? "Read signs and details from the public approach first. Ask before photographing inside and give residents, staff or worshippers room." : "Baca papan dan amati detail dari jalur umum terlebih dahulu. Minta izin sebelum memotret di dalam, serta beri ruang bagi warga, petugas, atau jamaah.",
+  inland: en ? "Confirm the last stretch of the road and carry water. Allow a margin for rain and use a viewpoint on an open route." : "Pastikan kondisi ruas terakhir dan bawa air minum. Cadangkan waktu bila hujan dan pilih titik pandang di jalur yang dibuka.",
+  nature: en ? "Use an accessible land-side viewpoint for photos. Keep clear of soft banks and respect barriers around habitat." : "Gunakan titik pandang di sisi darat yang dapat diakses untuk memotret. Jauhi tepian lunak dan hormati pembatas habitat.",
+  island: en ? "Keep the return time and departure point handy. Ask about a life jacket before boarding and keep electronics dry for the crossing." : "Simpan jadwal pulang dan titik keberangkatan. Tanyakan jaket pelampung sebelum naik dan lindungi perangkat elektronik selama penyeberangan.",
+};
+const faq = [
+  [en ? "What should I look for?" : "Apa yang bisa dilihat?", detail],
+  [en ? "How do I get there from the fort?" : "Bagaimana menuju lokasi dari benteng?", transport],
+  [en ? "How do I check access on the day?" : "Bagaimana cara memeriksa akses pada hari kunjungan?", access],
+  [en ? "Where should I take photos?" : "Di mana sebaiknya mengambil foto?", kind && advice[kind]],
+  [en ? "What location should I search for?" : "Lokasi apa yang perlu dicari?", place?.id + " · " + place?.address],
+];
+const related = place ? places.filter(item => item.slug !== place.slug && item.kind === place.kind && item.address.includes("Kota Bengkulu") === city).slice(0, 3) : [];
+const schema = place && {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "TouristAttraction", name, description: detail, url, hasMap: map,
+      address: { "@type": "PostalAddress", streetAddress: place.address, addressRegion: "Bengkulu", addressCountry: "ID" },
+      ...(photo ? { image: new URL(photo.path, site).href } : {}) },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Fort Marlborough", item: new URL(home, site).href },
+      { "@type": "ListItem", position: 2, name: label, item: new URL(directory, site).href },
+      { "@type": "ListItem", position: 3, name, item: url },
+    ] },
+  ],
+};
+const oldGuides = [
+  { slug: "rumah-pengasingan-bung-karno", name: en ? "Bung Karno Exile House" : "Rumah Pengasingan Bung Karno" },
+  { slug: "masjid-jamik-bengkulu", name: en ? "Jamik Mosque Bengkulu" : "Masjid Jamik Bengkulu" },
+];
+---
+<BaseLayout {title} description={detail} {lang} alternatePath={other}>
+  {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+  <a class="skip-link" href="#main">{en ? "Skip to content" : "Lewati ke isi utama"}</a>
+  <header class="subpage-header page-shell">
+    <a class="brand" href={home}><img src="/mark.svg" alt="" width="56" height="56" /><span class="brand-copy"><strong>{en ? "FORT" : "BENTENG"}</strong><span>Marlborough</span></span></a>
+    <div class="subpage-tools">
+      <a class="subpage-home-link" href={place ? directory : home}>{place ? (en ? "NEARBY PLACES" : "WISATA SEKITAR") : (en ? "HOME" : "BERANDA")}</a>
+      <a class="header-lang-link" href={other} lang={en ? "id" : "en"} hreflang={en ? "id" : "en"}>{en ? "ID" : "EN"}</a>
+    </div>
+  </header>
+  <main id="main" class="legal-page">
+    <section class="legal-hero"><div class="page-shell legal-hero-inner">
+      <p class="section-label">{place?.address ?? "Bengkulu"}</p>
+      <h1>{name}</h1>
+      {map && <p><a href={map}>{en ? "Open Google Maps" : "Buka Google Maps"} ↗</a></p>}
+    </div></section>
+    <section class="legal-content page-shell"><article class="legal-card">
+      {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block"><a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
+      <p>{detail}</p>
+      {place ? <>
+        <h2>{en ? "Visitor information" : "Informasi kunjungan"}</h2>
+        <dl>
+          <dt>{en ? "Location" : "Lokasi"}</dt><dd>{place.address}</dd>
+          <dt>{en ? "Admission and hours" : "Tiket dan jam kunjungan"}</dt><dd>{access}</dd>
+        </dl>
+        <h2>{en ? "Getting there" : "Cara menuju lokasi"}</h2>
+        <p>{transport}</p>
+        <ol>
+          <li>{en ? "Find the destination using the full name and locality on the map." : "Cari tujuan menggunakan nama lengkap dan wilayah pada peta."}</li>
+          <li>{en ? "Check the entrance before choosing a drop-off or walking approach." : "Periksa pintu masuk sebelum memilih titik turun atau rute jalan kaki."}</li>
+          <li>{en ? "Allow time for the return before adding another stop." : "Sisakan waktu untuk perjalanan pulang sebelum menambah persinggahan."}</li>
+        </ol>
+        <h2>{en ? "Visiting and taking photos" : "Saat berkunjung dan memotret"}</h2>
+        <p>{kind && advice[kind]}</p>
+        <h2>{en ? "Visitor reviews" : "Ulasan pengunjung"}</h2>
+        <p><a href={map}>{en ? "See the place listing and current reviews on Google Maps" : "Lihat tempat dan ulasan terbaru di Google Maps"}</a></p>
+        <h2>{en ? "More places to visit" : "Lanjutkan perjalanan"}</h2>
+        <ul>{related.map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}</ul>
+        <p><a href={directory}>{label}</a></p>
+        <h2>{en ? "Frequently asked questions" : "Tanya jawab"}</h2>
+        {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+        <h2>{en ? "Source" : "Sumber"}</h2>
+        <p><a href={place.source}>{en ? "Tourism or government reference" : "Rujukan pariwisata atau pemerintah"}</a></p>
+      </> : <>
+        <h2>{en ? "Bengkulu City and offshore" : "Kota Bengkulu dan lepas pantai"}</h2>
+        <ul>
+          {oldGuides.map(item => <li><a href={home + item.slug + "/"}>{item.name}</a></li>)}
+          {places.filter(item => item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}
+        </ul>
+        <h2>{en ? "Trips farther afield in Bengkulu Province" : "Perjalanan lintas kabupaten di Provinsi Bengkulu"}</h2>
+        <ul>{places.filter(item => !item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a> · {item.address}</li>)}</ul>
+      </>}
+    </article></section>
+  </main>
+  <footer class="site-footer"><div class="page-shell footer-grid">
+    <div class="footer-brand"><img src="/mark.svg" alt="" width="44" height="44" /><p><strong>Fort Marlborough</strong></p></div>
+    <div class="footer-links"><a href={home}>{en ? "Home" : "Beranda"}</a><a href={directory}>{label}</a></div>
+  </div><div class="page-shell footer-bottom"><p>{en ? "Independent visitor guide." : "Panduan pengunjung independen."}</p></div></footer>
+</BaseLayout>
