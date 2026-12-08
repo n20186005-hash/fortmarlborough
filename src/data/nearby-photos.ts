@@ -112,5 +112,71 @@ export const photos: Record<string, { path: string; width: number; height: numbe
     "width": 960,
     "height": 720,
     "source": "https://commons.wikimedia.org/wiki/File:Danau_Mas_Harun_Bastari_-_Selupu_Rejang,_Rejang_Lebong,_BK_%2820_July_2020%29.jpg"
+  },
+  "makam-inggris": {
+    "path": "/images/makam-inggris.webp",
+    "width": 960,
+    "height": 540,
+    "source": "https://commons.wikimedia.org/wiki/File:Makam_Inggris_Kota_Bengkulu.jpg"
+  },
+  "makam-sentot-alibasyah": {
+    "path": "/images/makam-sentot-alibasyah.webp",
+    "width": 1200,
+    "height": 676,
+    "source": "https://www.detik.com/sumbagsel/berita/d-6799717/polresta-bengkulu-revitalisasi-makam-sentot-alibasyah"
+  },
+  "makam-karabela": {
+    "path": "/images/makam-karabela.webp",
+    "width": 1200,
+    "height": 800,
+    "source": "https://bengkulu.antaranews.com/berita/198693/dikbud-kota-bengkulu-usul-makam-karabela-jadi-cagar-budaya"
+  },
+  "muara-jenggalu": {
+    "path": "/images/muara-jenggalu.webp",
+    "width": 1200,
+    "height": 675,
+    "source": "https://www.liputan6.com/regional/read/4001439/pagi-bersama-kawanan-bangau-putih-di-muara-jenggalu-bengkulu"
+  },
+  "pantai-linau": {
+    "path": "/images/pantai-linau.webp",
+    "width": 680,
+    "height": 370,
+    "source": "https://siberbengkulu.co/index.php/pantai-linau-kaur-jadi-daya-tarik-wisatawan"
+  },
+  "pantai-jakat": {
+    "path": "/images/pantai-jakat.webp",
+    "width": 1200,
+    "height": 800,
+    "source": "https://www.antarafoto.com/id/view/1343235/sampah-cemari-pantai-jakat-di-bengkulu"
+  },
+  "air-terjun-pemandian-punai": {
+    "path": "/images/air-terjun-pemandian-punai.webp",
+    "width": 1200,
+    "height": 903,
+    "source": "https://jadesta.kemenpar.go.id/atraksi/air_terjun_pemandian_punai"
+  },
+  "air-terjun-palak-siring": {
+    "path": "/images/air-terjun-palak-siring.webp",
+    "width": 1200,
+    "height": 904,
+    "source": "https://jadesta.kemenpar.go.id/atraksi/air_terjun_palak_siring"
+  },
+  "pantai-way-hawang": {
+    "path": "/images/pantai-way-hawang.webp",
+    "width": 640,
+    "height": 336,
+    "source": "https://kumparan.com/jendela-dunia/pantai-way-hawang-lokasi-dan-3-daya-tariknya-22pfXsfXMk0"
+  },
+  "pantai-laguna": {
+    "path": "/images/pantai-laguna.webp",
+    "width": 1200,
+    "height": 903,
+    "source": "https://jadesta.kemenpar.go.id/desa/pantai_laguna"
+  },
+  "sebelat": {
+    "path": "/images/sebelat.webp",
+    "width": 1000,
+    "height": 563,
+    "source": "https://www.gardaanimalia.com/selamatkan-bentang-alam-seblat-rumah-bona-si-gajah-sumatera/"
   }
 };

@@ -1,6 +1,6 @@
 const xtra = "https://www.google.com/travel/hotels/entity/CgoIj-2Mv4zz6fEzEAE?ts=CAEaBAoCGgAqBAoAGgA";
 const sinar = "https://www.google.com/travel/hotels/entity/ChoI3paVvtrpku6cARoNL2cvMTFjbGxnbWQxZBAB";
-export const ratings: Record<string, { score: number; count: number; source: string }> = {
+export const ratings: Record<string, { score: number; count: number; source: string; publisher?: string; snapshot?: string }> = {
   "pantai-tapak-paderi": { score: 4.4, count: 459, source: xtra },
   "museum-bengkulu": { score: 4.5, count: 368, source: xtra },
   "rumah-fatmawati": { score: 4.7, count: 1286, source: xtra },
@@ -9,6 +9,16 @@ export const ratings: Record<string, { score: number; count: number; source: str
   "pantai-pasir-putih": { score: 4.5, count: 2537, source: xtra },
   "pantai-berkas": { score: 4.6, count: 175, source: sinar },
   "pantai-sungai-suci": { score: 4.6, count: 406, source: sinar },
+  "makam-inggris": { score: 4.2, count: 37, source: "https://wanderlog.com/place/details/599475/the-british-colonial-cemetery", publisher: "Wanderlog" },
+  "pantai-panjang": { score: 4.4, count: 8462, source: xtra },
+  "pantai-jakat": { score: 4.2, count: 613, source: xtra },
+  "pulau-tikus": { score: 4.4, count: 227, source: "https://locy.app/ms/guides/bengkulu/places/tikus-island/", publisher: "Locy" },
+  "bukit-kaba": { score: 4.6, count: 442, source: "https://www.google.co.id/travel/hotels/entity/CgwI-ezvparmpfdWGgAQAQ" },
+  "suban-air-panas": { score: 4.3, count: 2228, source: "https://www.google.co.id/travel/hotels/entity/CgoI3rvC_4rPs9gOEAE" },
+  "danau-mas-harun-bastari": { score: 4.2, count: 1316, source: "https://www.google.co.id/travel/hotels/entity/CgoI3rvC_4rPs9gOEAE" },
+  "air-terjun-palak-siring": { score: 4.4, count: 514, source: "https://apabuka.com/place/palak-siring-kemumu", publisher: "ApaBuka", snapshot: "2022-08-25" },
+  "pantai-linau": { score: 4.5, count: 679, source: "https://wanderlog.com/place/details/561426/pantai-linau", publisher: "Wanderlog" },
+  "pantai-way-hawang": { score: 4.5, count: 76, source: "https://apabuka.com/place/pantai-way-hawang", publisher: "ApaBuka", snapshot: "2022-08-27" },
 };
 
 export const visits: Record<string, { id: string; en: string; source: string }> = {

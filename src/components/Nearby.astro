@@ -87,7 +87,7 @@ const oldGuides = [
       {map && <p><a href={map}>{en ? "Open Google Maps" : "Buka Google Maps"} ↗</a></p>}
     </div></section>
     <section class="legal-content page-shell"><article class="legal-card">
-      {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block"><a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
+      {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block">{place?.slug === "pantai-jakat" && (en ? "Archival photo of shoreline litter, February 2021. " : "Foto arsip sampah di tepi pantai, Februari 2021. ")}<a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
       <p>{detail}</p>
       {place ? <>
         <h2>{en ? "Visitor information" : "Informasi kunjungan"}</h2>
@@ -109,7 +109,8 @@ const oldGuides = [
         {rating && <p>
           <strong>{rating.score.toLocaleString(lang, { minimumFractionDigits: 1 })}/5</strong>
           {" · "}{rating.count.toLocaleString(lang)} {en ? "reviews" : "ulasan"}
-          {" · "}<a href={rating.source}>Google Travel</a>
+          {" · "}<a href={rating.source}>{rating.publisher ?? "Google Travel"}</a>
+          {rating.snapshot && <>{" · "}{en ? "Source last updated " : "Sumber terakhir diperbarui "}<time datetime={rating.snapshot}>{new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(rating.snapshot))}</time></>}
           {" · "}<time datetime="2026-12-08">{en ? "Accessed 8 December 2026" : "Diakses 8 Desember 2026"}</time>
         </p>}
         <p><a href={map}>{en ? "See the place listing and current reviews on Google Maps" : "Lihat tempat dan ulasan terbaru di Google Maps"}</a></p>
