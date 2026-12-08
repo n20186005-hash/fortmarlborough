@@ -43,3 +43,16 @@ export const places = [
 
 export const mapFor = (name: string, address: string) =>
   "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + address);
+
+const oldTownHistory = "https://repositori.kemendikdasmen.go.id/8905/1/Bengkulu%20Riwayatmu%20Dulu.pdf#page=87";
+places.push(
+  place("tugu-pers","Tugu Pers Bengkulu","Bengkulu Press Monument","Tapak Paderi, Kota Bengkulu","heritage","Cari monumen berbentuk mata pena dengan relief Rafflesia di bundaran dekat pesisir. Lihat dari trotoar yang menghadap bundaran sebelum berjalan ke Kampung Cina.","Look for the pen-nib monument with a Rafflesia relief at the roundabout near the seafront. View it from the pavement facing the roundabout before walking toward Chinatown.","https://commons.wikimedia.org/wiki/File:Monumen_Tugu_Pers_Bengkulu.jpg"),
+  place("lapangan-merdeka","Lapangan Merdeka Bengkulu","Bengkulu Independence Square","Jl. Ahmad Yani, Malabero, Teluk Segara, Kota Bengkulu","heritage","Berhenti di alun-alun yang menghadap Balai Raya Semarak. Masuk dari sisi Jalan Ahmad Yani yang terbuka dan gunakan lapangan sebagai jeda sebelum melanjutkan ke Jalan Veteran.","Stop at the square facing Balai Raya Semarak. Approach from the open Jalan Ahmad Yani side and use the square for a break before continuing to Jalan Veteran.","https://harianrakyatbengkulu.bacakoran.co/metropolis/read/34413/libur-lebaran-warga-padati-lapangan-merdeka-kota-bengkulu"),
+  place("gedung-pengadilan-kuno","Gedung Pengadilan Kuno","Old Courthouse","Kawasan Kampung Cina, Teluk Segara, Kota Bengkulu","heritage","Amati fasad dua lantai dari jalan umum. Catatan sejarah Bengkulu menyebut gedung ini pernah menampung pemerintahan kota, kantor demang, dan pengadilan Landraat pada masa kolonial Belanda.","Look at the two-storey facade from the public street. A local history records the building housing the town administration, the demang’s office and the Landraat court under Dutch rule.",oldTownHistory),
+  place("gudang-garam-lama","Gudang Garam Lama","Old Salt Warehouse","Dekat Gedung Pengadilan Kuno, Kota Bengkulu","heritage","Gunakan Gedung Pengadilan Kuno sebagai patokan. Catatan sejarah menempatkan gudang garam di sebelah gedung pengadilan dan membedakannya dari gudang candu di sisi lain. Lihat bangunan dari ruang publik.","Use the Old Courthouse as your landmark. The local history locates the salt warehouse beside the courthouse and distinguishes it from the former opium store on the other side. View the building from public space.",oldTownHistory),
+);
+
+export const oldTownWalk = [
+  "pantai-tapak-paderi", "tugu-pers", "kampung-cina", "gedung-pengadilan-kuno",
+  "gudang-garam-lama", "lapangan-merdeka", "tugu-thomas-parr", "makam-inggris",
+].map(slug => places.find(item => item.slug === slug)!);

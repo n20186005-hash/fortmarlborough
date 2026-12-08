@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { places, mapFor } from "../data/nearby";
+import { places, mapFor, oldTownWalk } from "../data/nearby";
+import { ratings, visits } from "../data/nearby-visit";
 import { photos } from "../data/nearby-photos";
 
 interface Props {
@@ -22,6 +23,10 @@ const map = place && mapFor(place.id, place.address);
 const photo = place && photos[place.slug];
 const site = Astro.site!;
 const url = new URL(Astro.url.pathname, site).href;
+const rating = place && ratings[place.slug];
+const visit = place && visits[place.slug];
+const stop = place && oldTownWalk.findIndex(item => item.slug === place.slug);
+const stopLink = (slug: string) => directory + slug + "/";
 const kind = place?.kind;
 const city = place?.address.includes("Kota Bengkulu");
 const transport = kind === "island"
@@ -92,6 +97,7 @@ const oldGuides = [
         </dl>
         <h2>{en ? "Getting there" : "Cara menuju lokasi"}</h2>
         <p>{transport}</p>
+        {visit && <p>{visit[lang]} <a href={visit.source}>{en ? "Source" : "Sumber"}</a></p>}
         <ol>
           <li>{en ? "Find the destination using the full name and locality on the map." : "Cari tujuan menggunakan nama lengkap dan wilayah pada peta."}</li>
           <li>{en ? "Check the entrance before choosing a drop-off or walking approach." : "Periksa pintu masuk sebelum memilih titik turun atau rute jalan kaki."}</li>
@@ -100,8 +106,19 @@ const oldGuides = [
         <h2>{en ? "Visiting and taking photos" : "Saat berkunjung dan memotret"}</h2>
         <p>{kind && advice[kind]}</p>
         <h2>{en ? "Visitor reviews" : "Ulasan pengunjung"}</h2>
+        {rating && <p>
+          <strong>{rating.score.toLocaleString(lang, { minimumFractionDigits: 1 })}/5</strong>
+          {" · "}{rating.count.toLocaleString(lang)} {en ? "reviews" : "ulasan"}
+          {" · "}<a href={rating.source}>Google Travel</a>
+          {" · "}<time datetime="2026-12-08">{en ? "Accessed 8 December 2026" : "Diakses 8 Desember 2026"}</time>
+        </p>}
         <p><a href={map}>{en ? "See the place listing and current reviews on Google Maps" : "Lihat tempat dan ulasan terbaru di Google Maps"}</a></p>
         <h2>{en ? "More places to visit" : "Lanjutkan perjalanan"}</h2>
+        {typeof stop === "number" && stop >= 0 && <p>
+          {stop > 0 && <a href={stopLink(oldTownWalk[stop - 1].slug)}>← {oldTownWalk[stop - 1][lang]}</a>}
+          {stop > 0 && stop < oldTownWalk.length - 1 && " · "}
+          {stop < oldTownWalk.length - 1 && <a href={stopLink(oldTownWalk[stop + 1].slug)}>{oldTownWalk[stop + 1][lang]} →</a>}
+        </p>}
         <ul>{related.map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}</ul>
         <p><a href={directory}>{label}</a></p>
         <h2>{en ? "Frequently asked questions" : "Tanya jawab"}</h2>
@@ -109,6 +126,11 @@ const oldGuides = [
         <h2>{en ? "Source" : "Sumber"}</h2>
         <p><a href={place.source}>{en ? "Tourism or government reference" : "Rujukan pariwisata atau pemerintah"}</a></p>
       </> : <>
+        <h2 id="tapak-paderi-veteran">{en ? "Old town walk from Tapak Paderi to Jalan Veteran" : "Jalan kaki kota lama dari Tapak Paderi ke Jalan Veteran"}</h2>
+        <p>{en
+          ? "Start at the seafront in daylight and use public pavements through Chinatown and Jalan Ahmad Yani. Treat heritage buildings as exterior stops and finish at the British Cemetery gate on Jalan Veteran."
+          : "Mulai dari pesisir saat masih terang dan gunakan trotoar umum melalui Kampung Cina dan Jalan Ahmad Yani. Lihat bangunan cagar budaya dari luar, lalu akhiri di gerbang Kompleks Pemakaman Inggris di Jalan Veteran."}</p>
+        <ol>{oldTownWalk.map(item => <li><a href={stopLink(item.slug)}>{item[lang]}</a></li>)}</ol>
         <h2>{en ? "Bengkulu City and offshore" : "Kota Bengkulu dan lepas pantai"}</h2>
         <ul>
           {oldGuides.map(item => <li><a href={home + item.slug + "/"}>{item.name}</a></li>)}
