@@ -19,6 +19,12 @@ export const ratings: Record<string, { score: number; count: number; source: str
   "air-terjun-palak-siring": { score: 4.4, count: 514, source: "https://apabuka.com/place/palak-siring-kemumu", publisher: "ApaBuka", snapshot: "2022-08-25" },
   "pantai-linau": { score: 4.5, count: 679, source: "https://wanderlog.com/place/details/561426/pantai-linau", publisher: "Wanderlog" },
   "pantai-way-hawang": { score: 4.5, count: 76, source: "https://apabuka.com/place/pantai-way-hawang", publisher: "ApaBuka", snapshot: "2022-08-27" },
+  "pantai-laguna": { score: 4.5, count: 677, source: "https://www.google.com/maps/place/Pantai+Laguna+Samudera/@-4.9159052,103.5332381,4788m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e37fffb7e6a511d:0x8f7b7bc7fdf83782!8m2!3d-4.9159053!4d103.5332381!16s%2Fg%2F11ckr6dk05", publisher: "Google Maps" },
+  "sebelat": { score: 4.6, count: 52, source: "https://www.google.com/maps/place/PUSAT+LATIHAN+GAJAH+SEBLAT/@-3.1436486,101.7043071,1200m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e33c9a31773e5d5:0x24cd84d311339514!8m2!3d-3.143654!4d101.7068874!16s%2Fg%2F11jbdg7hg8!5m1!1e2", publisher: "Google Maps" },
+  "air-terjun-pemandian-punai": { score: 5, count: 2, source: "https://www.google.com/maps/place/Air+terjun+pemandian+punai/@-3.508738,102.6936973,1199m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e312fb41330dc49:0x834b3a3c694f0f8a!8m2!3d-3.5087434!4d102.6962776!16s%2Fg%2F11k7kb96jt!5m1!1e2", publisher: "Google Maps" },
+  "makam-sentot-alibasyah": { score: 4.2, count: 45, source: "https://www.google.com/maps/place/Makam+Sentot+Alibasyah/@-3.7889659,102.2608424,1199m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e36b0250a655725:0x1f91f6177db9bdcf!8m2!3d-3.7889713!4d102.2634227!16s%2Fg%2F11cjh_tb_d!5m1!1e2", publisher: "Google Maps" },
+  "makam-karabela": { score: 5, count: 2, source: "https://www.google.com/maps/place/Makam+Karbala+-+Imam+Senggolo+(Syeikh+Burhanuddin)+Tabut+Bengcoolen/@-3.8000282,102.2781852,1199m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e36b1003e598b31:0x9b946c2e9149780!8m2!3d-3.8000336!4d102.2807655!16s%2Fg%2F11ntdgfyzn!5m1!1e2", publisher: "Google Maps" },
+  "muara-jenggalu": { score: 5, count: 1, source: "https://www.google.com/maps/place/Muara+jenggalu/data=!4m7!3m6!1s0x2e36bb0050aa2fd9:0xd972dfb1c26df3a5!8m2!3d-3.8520183!4d102.3019926!16s%2Fg%2F11nbtpsz14!19sChIJ2S-qUAC7Ni4RpfNtwrHfctk", publisher: "Google Maps" },
 };
 
 export const visits: Record<string, { id: string; en: string; source: string }> = {
@@ -62,4 +68,20 @@ export const visits: Record<string, { id: string; en: string; source: string }> 
     en: "Drive to Way Hawang village in Kaur Regency and look for the beach sign bearing the same name.",
     source: "https://sisparnas.kemenpar.go.id/p/6106",
   },
+  "bungker-kampung-klawi": {
+    id: "Pin menunjuk Bunker Kampung Klawi 1 dalam daftar cagar budaya. Pintu barat tertutup tanah; amati dari jalan umum.",
+    en: "The pin marks Bunker Kampung Klawi 1 in the heritage register. Its west entrance is blocked by earth, so view it from the public road.",
+    source: "https://budaya.data.kemdikbud.go.id/cagarbudaya/objek/KB001540",
+  },
+  "bungker-sukamerindu": {
+    id: "Pin menunjuk Bunker Sukamerindu 1 dalam daftar cagar budaya. Struktur berada di kebun warga; tetap di ruang publik dan mintalah izin sebelum memasuki lahan.",
+    en: "The pin marks Bunker Sukamerindu 1 in the heritage register. The structure is on a privately owned coconut plot. Stay in public areas and ask permission before entering the property.",
+    source: "https://budaya.data.kemdikbud.go.id/cagarbudaya/objek/KB001543",
+  },
+};
+
+export const mapPins: Record<string, string> = {
+  "bungker-kampung-klawi": "https://www.google.com/maps/search/?api=1&query=-3.781394,102.266764",
+  "bungker-sukamerindu": "https://www.google.com/maps/search/?api=1&query=-3.783635,102.269223",
+  "goa-kacamata": "https://www.google.com/maps/place/V5PP%2B79F,+Lebong+Tambang,+Kec.+Lebong+Utara,+Kabupaten+Lebong,+Bengkulu,+Indonesia/data=!4m5!3m4!1s0x2e317bc2e473254b:0x19d2343a541851a1!8m2!3d-3.1143125!4d102.1859219",
 };

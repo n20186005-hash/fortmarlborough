@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { places, mapFor, oldTownWalk } from "../data/nearby";
-import { ratings, visits } from "../data/nearby-visit";
+import { mapPins, ratings, visits } from "../data/nearby-visit";
 import { photos } from "../data/nearby-photos";
 
 interface Props {
@@ -19,11 +19,11 @@ const detail = place ? (en ? place.detailEn : place.detailId) : (en
   ? "Start with the old town and waterfront near Fort Marlborough, then plan separate trips to the lakes, waterfalls and southern coast of Bengkulu Province."
   : "Mulai dari kota lama dan pesisir dekat Benteng Marlborough, lalu rencanakan perjalanan terpisah ke danau, air terjun, dan pesisir selatan Provinsi Bengkulu.");
 const title = place ? name + (en ? " | Bengkulu Visitor Guide" : " | Panduan Wisata Bengkulu") : label;
-const map = place && mapFor(place.id, place.address);
 const photo = place && photos[place.slug];
 const site = Astro.site!;
 const url = new URL(Astro.url.pathname, site).href;
 const rating = place && ratings[place.slug];
+const map = place && (rating && rating.publisher === "Google Maps" ? rating.source : mapPins[place.slug] ?? mapFor(place.id, place.address));
 const visit = place && visits[place.slug];
 const stop = place && oldTownWalk.findIndex(item => item.slug === place.slug);
 const stopLink = (slug: string) => directory + slug + "/";
