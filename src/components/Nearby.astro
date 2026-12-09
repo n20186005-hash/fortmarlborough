@@ -103,11 +103,13 @@ const oldGuides = [
       {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block">{place?.slug === "pantai-jakat" && (en ? "Archival photo of shoreline litter, February 2021. " : "Foto arsip sampah di tepi pantai, Februari 2021. ")}<a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
       <p>{detail}</p>
       {place ? <>
-        {guide && copy && <>
+        {copy && <>
           <h2>{en ? "What to look for" : "Hal yang bisa diamati"}</h2>
           <p>{copy.highlights}</p>
-          <h2>{en ? `About ${name}` : `Tentang ${name}`}</h2>
-          <p>{copy.about} <a href={guide.source}>{en ? "Official source" : "Sumber resmi"}</a></p>
+          {copy.about && <>
+            <h2>{en ? `About ${name}` : `Tentang ${name}`}</h2>
+            <p>{copy.about} {guide?.source && <a href={guide.source}>{en ? "Source" : "Sumber"}</a>}</p>
+          </>}
         </>}
         <h2>{en ? "Visitor information" : "Informasi kunjungan"}</h2>
         <dl>
