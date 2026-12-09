@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { places, mapFor, oldTownWalk } from "../data/nearby";
 import { mapPins, ratings, visits } from "../data/nearby-visit";
 import { photos } from "../data/nearby-photos";
+import { nearbyGuides } from "../data/nearby-guides";
 
 interface Props {
   lang: "id" | "en";
@@ -25,6 +26,18 @@ const url = new URL(Astro.url.pathname, site).href;
 const rating = place && ratings[place.slug];
 const map = place && (rating && rating.publisher === "Google Maps" ? rating.source : mapPins[place.slug] ?? mapFor(place.id, place.address));
 const visit = place && visits[place.slug];
+const guide = place && nearbyGuides[place.slug];
+const copy = guide?.[lang];
+function displayAddress(address: string) {
+  if (!en) return address;
+  return address
+    .replace(/^Lepas pantai Kota Bengkulu$/, "Offshore from Bengkulu City")
+    .replace(/^Dekat Gedung Pengadilan Kuno,/, "Near the Old Courthouse,")
+    .replace(/^Kawasan Kampung Cina,/, "Chinatown area,")
+    .replace(/\bKota Bengkulu\b/g, "Bengkulu City")
+    .replace(/\bKabupaten ([^,]+)/g, "$1 Regency")
+    .replace(/\bdan\b/g, "and");
+}
 const stop = place && oldTownWalk.findIndex(item => item.slug === place.slug);
 const stopLink = (slug: string) => directory + slug + "/";
 const kind = place?.kind;
@@ -49,7 +62,7 @@ const faq = [
   [en ? "How do I get there from the fort?" : "Bagaimana menuju lokasi dari benteng?", transport],
   [en ? "How do I check access on the day?" : "Bagaimana cara memeriksa akses pada hari kunjungan?", access],
   [en ? "Where should I take photos?" : "Di mana sebaiknya mengambil foto?", kind && advice[kind]],
-  [en ? "What location should I search for?" : "Lokasi apa yang perlu dicari?", place?.id + " · " + place?.address],
+  [en ? "What location should I search for?" : "Lokasi apa yang perlu dicari?", place && `${name} · ${displayAddress(place.address)}${en && name !== place.id ? ` (local map name: ${place.id})` : ""}`],
 ];
 const related = place ? places.filter(item => item.slug !== place.slug && item.kind === place.kind && item.address.includes("Kota Bengkulu") === city).slice(0, 3) : [];
 const schema = place && {
@@ -82,7 +95,7 @@ const oldGuides = [
   </header>
   <main id="main" class="legal-page">
     <section class="legal-hero"><div class="page-shell legal-hero-inner">
-      <p class="section-label">{place?.address ?? "Bengkulu"}</p>
+      <p class="section-label">{place ? displayAddress(place.address) : "Bengkulu"}</p>
       <h1>{name}</h1>
       {map && <p><a href={map}>{en ? "Open Google Maps" : "Buka Google Maps"} ↗</a></p>}
     </div></section>
@@ -90,9 +103,15 @@ const oldGuides = [
       {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block">{place?.slug === "pantai-jakat" && (en ? "Archival photo of shoreline litter, February 2021. " : "Foto arsip sampah di tepi pantai, Februari 2021. ")}<a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
       <p>{detail}</p>
       {place ? <>
+        {guide && copy && <>
+          <h2>{en ? "What to look for" : "Hal yang bisa diamati"}</h2>
+          <p>{copy.highlights}</p>
+          <h2>{en ? `About ${name}` : `Tentang ${name}`}</h2>
+          <p>{copy.about} <a href={guide.source}>{en ? "Official source" : "Sumber resmi"}</a></p>
+        </>}
         <h2>{en ? "Visitor information" : "Informasi kunjungan"}</h2>
         <dl>
-          <dt>{en ? "Location" : "Lokasi"}</dt><dd>{place.address}</dd>
+          <dt>{en ? "Location" : "Lokasi"}</dt><dd>{displayAddress(place.address)}</dd>
           <dt>{en ? "Admission and hours" : "Tiket dan jam kunjungan"}</dt><dd>{access}</dd>
         </dl>
         <h2>{en ? "Getting there" : "Cara menuju lokasi"}</h2>
@@ -103,7 +122,12 @@ const oldGuides = [
           <li>{en ? "Check the entrance before choosing a drop-off or walking approach." : "Periksa pintu masuk sebelum memilih titik turun atau rute jalan kaki."}</li>
           <li>{en ? "Allow time for the return before adding another stop." : "Sisakan waktu untuk perjalanan pulang sebelum menambah persinggahan."}</li>
         </ol>
+        {copy && <>
+          <h2>{en ? "Suggested route" : "Rute kunjungan"}</h2>
+          <ol>{copy.route.map(step => <li>{step}</li>)}</ol>
+        </>}
         <h2>{en ? "Visiting and taking photos" : "Saat berkunjung dan memotret"}</h2>
+        {copy && <p>{copy.photo}</p>}
         <p>{kind && advice[kind]}</p>
         <h2>{en ? "Visitor reviews" : "Ulasan pengunjung"}</h2>
         {rating && <p>
@@ -123,7 +147,7 @@ const oldGuides = [
         <ul>{related.map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}</ul>
         <p><a href={directory}>{label}</a></p>
         <h2>{en ? "Frequently asked questions" : "Tanya jawab"}</h2>
-        {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+        {[...faq, ...(copy?.faq ?? [])].map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
         <h2>{en ? "Source" : "Sumber"}</h2>
         <p><a href={place.source}>{en ? "Tourism or government reference" : "Rujukan pariwisata atau pemerintah"}</a></p>
       </> : <>
@@ -138,7 +162,7 @@ const oldGuides = [
           {places.filter(item => item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}
         </ul>
         <h2>{en ? "Trips farther afield in Bengkulu Province" : "Perjalanan lintas kabupaten di Provinsi Bengkulu"}</h2>
-        <ul>{places.filter(item => !item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a> · {item.address}</li>)}</ul>
+        <ul>{places.filter(item => !item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a> · {displayAddress(item.address)}</li>)}</ul>
       </>}
     </article></section>
   </main>
