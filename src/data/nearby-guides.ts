@@ -6,7 +6,7 @@ interface GuideCopy {
   faq: [string, string][];
 }
 
-export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCopy; en: GuideCopy }>> = {
+export const nearbyGuides: Partial<Record<string, { source?: string; mapSearch?: { name: string; address: string }; id: GuideCopy; en: GuideCopy }>> = {
   "museum-bengkulu": {
     "source": "https://museum.kemenbud.go.id/museum/profile/uptd%2Bmuseum%2Bnegeri%2Bbengkulu",
     "id": {
@@ -48,6 +48,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Start with old currency or ceramics. Read the labels to compare their age, materials and uses."
         ]
       ]
+    },
+    "mapSearch": {
+      "name": "UPTD Museum Negeri Bengkulu",
+      "address": "Jalan Pembangunan No. 8, Padang Harapan, Kota Bengkulu"
     }
   },
   "air-terjun-palak-siring": {
@@ -99,6 +103,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "No. The waterfall is a destination in its own right in Kemumu."
         ]
       ]
+    },
+    "mapSearch": {
+      "name": "Air Terjun Palak Siring",
+      "address": "Kemumu, Arma Jaya, Bengkulu Utara"
     }
   },
   "pantai-tapak-paderi": {
@@ -456,7 +464,8 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Bisakah mengikuti seluruh tepi danau?",
           "Gunakan titik pandang yang terbuka dan hormati batas kawasan konservasi."
         ]
-      ]
+      ],
+      "about": "Balai KSDA Bengkulu dan Lampung mengelola Taman Wisata Alam Danau Dendam Tak Sudah dan Cagar Alam Danau Dusun Besar. Dari titik pandang yang terbuka, amati peralihan air ke rawa dan ikuti batas akses di tepi danau."
     },
     "en": {
       "highlights": "Look for the transition from open water to wetland vegetation in the Dusun Besar conservation landscape.",
@@ -470,8 +479,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Can I follow the full shoreline?",
           "Use an accessible viewpoint and respect the conservation boundaries."
         ]
-      ]
-    }
+      ],
+      "about": "The Bengkulu and Lampung conservation office manages Danau Dendam Tak Sudah Nature Tourism Park and the Danau Dusun Besar Nature Reserve. Watch the transition from water to wetland from an accessible viewpoint and observe the access boundaries along the shore."
+    },
+    "source": "https://ksdae.kehutanan.go.id/balai-ksda-tn/balai-ksda-bengkulu-dan-lampung/"
   },
   "muara-jenggalu": {
     "id": {
@@ -561,6 +572,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "No. Make the landward viewpoint your main stop."
         ]
       ]
+    },
+    "mapSearch": {
+      "name": "Pantai Sungai Suci",
+      "address": "Pasar Pedati, Pondok Kelapa, Bengkulu Tengah"
     }
   },
   "bukit-kaba": {
@@ -576,7 +591,8 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Apa yang harus ditetapkan sebelum mulai mendaki?",
           "Tentukan waktu putar balik agar perjalanan turun selesai sebelum gelap."
         ]
-      ]
+      ],
+      "about": "Balai KSDA Bengkulu dan Lampung mengelola Taman Wisata Alam Bukit Kaba. Pokdarwis Bukit Kaba dari Desa Sumber Urip mengelola pos pendakian. Mulailah dari pos ini untuk registrasi dan informasi jalur."
     },
     "en": {
       "highlights": "Plan Kaba as a hike from Curup and leave plenty of time for the descent.",
@@ -590,7 +606,13 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "What should I decide before starting the hike?",
           "Set a turnaround time that lets you finish the descent before dark."
         ]
-      ]
+      ],
+      "about": "The Bengkulu and Lampung conservation office manages Bukit Kaba Nature Tourism Park. The Bukit Kaba community tourism group from Sumber Urip manages the trail post. Start there to register and get trail information."
+    },
+    "source": "https://jadesta.kemenpar.go.id/atraksi/104924",
+    "mapSearch": {
+      "name": "Bukit Kaba Pos Pendakian",
+      "address": "Desa Sumber Urip, Selupu Rejang, Bengkulu"
     }
   },
   "suban-air-panas": {
@@ -699,7 +721,8 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Bolehkah datang langsung mengikuti pin?",
           "Atur izin dan tempat bertemu dengan petugas sebelum berangkat."
         ]
-      ]
+      ],
+      "about": "Balai KSDA Bengkulu dan Lampung mengelola Taman Wisata Alam Seblat, kawasan yang terkait dengan Pusat Latihan Gajah Seblat. Atur titik temu dan izin melalui petugas sebelum datang."
     },
     "en": {
       "highlights": "Treat the visit as a chance to learn about elephant conservation and give the animals room.",
@@ -713,7 +736,13 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Can I just follow the pin and arrive unannounced?",
           "Arrange permission and a meeting place with staff ahead of time."
         ]
-      ]
+      ],
+      "about": "The Bengkulu and Lampung conservation office manages Seblat Nature Tourism Park, the conservation area associated with the Seblat Elephant Training Centre. Arrange your meeting point and permission with staff before visiting."
+    },
+    "source": "https://ksdae.kehutanan.go.id/balai-ksda-tn/balai-ksda-bengkulu-dan-lampung/",
+    "mapSearch": {
+      "name": "Pusat Latihan Gajah Seblat",
+      "address": "Bengkulu Utara, Bengkulu"
     }
   },
   "goa-kacamata": {
@@ -774,6 +803,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Look for Linau village in Kaur Regency."
         ]
       ]
+    },
+    "mapSearch": {
+      "name": "Pantai Linau",
+      "address": "Desa Linau, Kabupaten Kaur, Bengkulu"
     }
   },
   "pantai-way-hawang": {
@@ -804,6 +837,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "Look for Way Hawang village and a beach sign bearing the same name."
         ]
       ]
+    },
+    "mapSearch": {
+      "name": "Pantai Way Hawang",
+      "address": "Desa Way Hawang, Kabupaten Kaur, Bengkulu"
     }
   },
   "pantai-laguna": {
@@ -834,6 +871,10 @@ export const nearbyGuides: Partial<Record<string, { source?: string; id: GuideCo
           "The linked listing uses the name Pantai Laguna Samudera."
         ]
       ]
+    },
+    "mapSearch": {
+      "name": "Pantai Laguna Samudera",
+      "address": "Kabupaten Kaur, Bengkulu"
     }
   },
   "tugu-pers": {

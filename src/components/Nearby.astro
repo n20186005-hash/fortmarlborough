@@ -27,6 +27,9 @@ const rating = place && ratings[place.slug];
 const map = place && (rating && rating.publisher === "Google Maps" ? rating.source : mapPins[place.slug] ?? mapFor(place.id, place.address));
 const visit = place && visits[place.slug];
 const guide = place && nearbyGuides[place.slug];
+const searchTarget = guide && place
+  ? mapFor(guide.mapSearch?.name ?? place.id, guide.mapSearch?.address ?? place.address)
+  : map;
 const copy = guide?.[lang];
 function displayAddress(address: string) {
   if (!en) return address;
@@ -97,7 +100,8 @@ const oldGuides = [
     <section class="legal-hero"><div class="page-shell legal-hero-inner">
       <p class="section-label">{place ? displayAddress(place.address) : "Bengkulu"}</p>
       <h1>{name}</h1>
-      {map && <p><a href={map}>{en ? "Open Google Maps" : "Buka Google Maps"} ↗</a></p>}
+      {searchTarget && <p><a href={searchTarget}>{en ? "Find on Google Maps" : "Cari di Google Maps"} ↗</a></p>}
+      {map && map !== searchTarget && <p><a href={map}>{en ? "Open saved map location" : "Buka lokasi tersimpan di peta"} ↗</a></p>}
     </div></section>
     <section class="legal-content page-shell"><article class="legal-card">
       {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block">{place?.slug === "pantai-jakat" && (en ? "Archival photo of shoreline litter, February 2021. " : "Foto arsip sampah di tepi pantai, Februari 2021. ")}<a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
