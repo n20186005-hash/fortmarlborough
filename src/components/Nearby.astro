@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { places, mapFor, oldTownWalk } from "../data/nearby";
 import { mapPins, ratings, visits } from "../data/nearby-visit";
 import { photos } from "../data/nearby-photos";
+import { nearbyGuides } from "../data/nearby-guides";
+import { practicalDetails } from "../data/nearby-practical";
 
 interface Props {
   lang: "id" | "en";
@@ -25,6 +27,30 @@ const url = new URL(Astro.url.pathname, site).href;
 const rating = place && ratings[place.slug];
 const map = place && (rating && rating.publisher === "Google Maps" ? rating.source : mapPins[place.slug] ?? mapFor(place.id, place.address));
 const visit = place && visits[place.slug];
+const guide = place && nearbyGuides[place.slug];
+const searchTarget = guide && place
+  ? mapFor(guide.mapSearch?.name ?? place.id, guide.mapSearch?.address ?? place.address)
+  : map;
+const copy = guide?.[lang];
+const practical = place && practicalDetails[place.slug];
+const plan = practical?.[lang];
+const placeTypes = {
+  coast: en ? "Coastal site" : "Wisata pesisir",
+  heritage: en ? "History and heritage" : "Sejarah dan warisan budaya",
+  inland: en ? "Inland destination" : "Wisata pedalaman",
+  nature: en ? "Natural site" : "Wisata alam",
+  island: en ? "Offshore island" : "Pulau lepas pantai",
+};
+function displayAddress(address: string) {
+  if (!en) return address;
+  return address
+    .replace(/^Lepas pantai Kota Bengkulu$/, "Offshore from Bengkulu City")
+    .replace(/^Dekat Gedung Pengadilan Kuno,/, "Near the Old Courthouse,")
+    .replace(/^Kawasan Kampung Cina,/, "Chinatown area,")
+    .replace(/\bKota Bengkulu\b/g, "Bengkulu City")
+    .replace(/\bKabupaten ([^,]+)/g, "$1 Regency")
+    .replace(/\bdan\b/g, "and");
+}
 const stop = place && oldTownWalk.findIndex(item => item.slug === place.slug);
 const stopLink = (slug: string) => directory + slug + "/";
 const kind = place?.kind;
@@ -45,11 +71,11 @@ const advice = {
   island: en ? "Keep the return time and departure point handy. Ask about a life jacket before boarding and keep electronics dry for the crossing." : "Simpan jadwal pulang dan titik keberangkatan. Tanyakan jaket pelampung sebelum naik dan lindungi perangkat elektronik selama penyeberangan.",
 };
 const faq = [
-  [en ? "What should I look for?" : "Apa yang bisa dilihat?", detail],
-  [en ? "How do I get there from the fort?" : "Bagaimana menuju lokasi dari benteng?", transport],
+  [en ? "What should I look for?" : "Apa yang bisa dilihat?", copy?.highlights ?? detail],
+  [en ? "How do I get there from the fort?" : "Bagaimana menuju lokasi dari benteng?", copy?.route[0] ?? transport],
   [en ? "How do I check access on the day?" : "Bagaimana cara memeriksa akses pada hari kunjungan?", access],
-  [en ? "Where should I take photos?" : "Di mana sebaiknya mengambil foto?", kind && advice[kind]],
-  [en ? "What location should I search for?" : "Lokasi apa yang perlu dicari?", place?.id + " · " + place?.address],
+  [en ? "Where should I take photos?" : "Di mana sebaiknya mengambil foto?", copy?.photo ?? (kind && advice[kind])],
+  [en ? "What location should I search for?" : "Lokasi apa yang perlu dicari?", place && `${name} · ${displayAddress(place.address)}${en && name !== place.id ? ` (local map name: ${place.id})` : ""}`],
 ];
 const related = place ? places.filter(item => item.slug !== place.slug && item.kind === place.kind && item.address.includes("Kota Bengkulu") === city).slice(0, 3) : [];
 const schema = place && {
@@ -82,19 +108,45 @@ const oldGuides = [
   </header>
   <main id="main" class="legal-page">
     <section class="legal-hero"><div class="page-shell legal-hero-inner">
-      <p class="section-label">{place?.address ?? "Bengkulu"}</p>
+      <p class="section-label">{place ? displayAddress(place.address) : "Bengkulu"}</p>
       <h1>{name}</h1>
-      {map && <p><a href={map}>{en ? "Open Google Maps" : "Buka Google Maps"} ↗</a></p>}
+      {copy && kind && <p>{placeTypes[kind]} · {en ? "Bengkulu visitor guide" : "Panduan kunjungan Bengkulu"}</p>}
+      {plan?.hours && <p>{plan.hours}</p>}
+      {rating?.publisher === "Google Maps" && <p><a href={rating.source}>{rating.score.toLocaleString(lang, { minimumFractionDigits: 1 })}/5 · {rating.count.toLocaleString(lang)} {en ? "Google Maps reviews" : "ulasan Google Maps"}</a></p>}
+      {searchTarget && <p><a href={searchTarget}>{en ? "Find on Google Maps" : "Cari di Google Maps"} ↗</a></p>}
+      {map && map !== searchTarget && <p><a href={map}>{en ? "Open saved map location" : "Buka lokasi tersimpan di peta"} ↗</a></p>}
     </div></section>
     <section class="legal-content page-shell"><article class="legal-card">
       {photo && <figure><img src={photo.path} alt={name} width={photo.width} height={photo.height} style="width:100%;height:auto" /><figcaption style="display:block">{place?.slug === "pantai-jakat" && (en ? "Archival photo of shoreline litter, February 2021. " : "Foto arsip sampah di tepi pantai, Februari 2021. ")}<a href={photo.source}>{en ? "Photo source" : "Sumber foto"}</a></figcaption></figure>}
+      {copy && <h2>{en ? `Explore ${name}` : `Jelajahi ${name}`}</h2>}
       <p>{detail}</p>
       {place ? <>
-        <h2>{en ? "Visitor information" : "Informasi kunjungan"}</h2>
+        {copy && <>
+          <h2>{en ? "Visiting tips" : "Saran kunjungan"}</h2>
+          <p>{access}</p>
+          <h2>{en ? "Highlights" : "Daya tarik"}</h2>
+          <p>{copy.highlights}</p>
+          {copy.about && <>
+            <h2>{en ? `About ${name}` : `Tentang ${name}`}</h2>
+            <p>{copy.about} {guide?.source && <a href={guide.source}>{en ? "Source" : "Sumber"}</a>}</p>
+          </>}
+        </>}
+        <h2>{en ? "Basic information" : "Informasi dasar"}</h2>
         <dl>
-          <dt>{en ? "Location" : "Lokasi"}</dt><dd>{place.address}</dd>
-          <dt>{en ? "Admission and hours" : "Tiket dan jam kunjungan"}</dt><dd>{access}</dd>
+          <dt>{en ? "Destination" : "Nama destinasi"}</dt><dd>{name}</dd>
+          {en && name !== place.id && <><dt>Local name</dt><dd lang="id">{place.id}</dd></>}
+          {kind && <><dt>{en ? "Type" : "Jenis"}</dt><dd>{placeTypes[kind]}</dd></>}
+          <dt>{en ? "Location" : "Lokasi"}</dt><dd>{displayAddress(place.address)}</dd>
+          {!copy && <><dt>{en ? "Visitor access" : "Akses kunjungan"}</dt><dd>{access}</dd></>}
         </dl>
+        {plan?.hours && <>
+          <h2>{en ? "Opening hours" : "Jam buka"}</h2>
+          <p>{plan.hours} <a href={practical?.source}>{en ? "Official schedule" : "Jadwal resmi"}</a></p>
+        </>}
+        {plan?.admission && <>
+          <h2>{en ? "Admission" : "Tiket masuk"}</h2>
+          <p>{plan.admission} <a href={practical?.source}>{en ? "Price source" : "Sumber tarif"}</a></p>
+        </>}
         <h2>{en ? "Getting there" : "Cara menuju lokasi"}</h2>
         <p>{transport}</p>
         {visit && <p>{visit[lang]} <a href={visit.source}>{en ? "Source" : "Sumber"}</a></p>}
@@ -103,8 +155,24 @@ const oldGuides = [
           <li>{en ? "Check the entrance before choosing a drop-off or walking approach." : "Periksa pintu masuk sebelum memilih titik turun atau rute jalan kaki."}</li>
           <li>{en ? "Allow time for the return before adding another stop." : "Sisakan waktu untuk perjalanan pulang sebelum menambah persinggahan."}</li>
         </ol>
-        <h2>{en ? "Visiting and taking photos" : "Saat berkunjung dan memotret"}</h2>
+        {plan?.experience && <>
+          <h2>{en ? "What to discover" : "Yang bisa dijelajahi"}</h2>
+          <p>{plan.experience}</p>
+        </>}
+        {copy && <>
+          <h2>{en ? "Suggested route" : "Rute kunjungan"}</h2>
+          <ol>{copy.route.map(step => <li>{step}</li>)}</ol>
+        </>}
+        <h2>{en ? "Before you go" : "Persiapan kunjungan"}</h2>
         <p>{kind && advice[kind]}</p>
+        {copy && <>
+          <h2>{en ? "Photography" : "Titik foto"}</h2>
+          <p>{copy.photo}</p>
+        </>}
+        {plan?.stay && <>
+          <h2>{en ? "Where to stay" : "Pilihan menginap"}</h2>
+          <p>{plan.stay} <a href={guide?.source ?? practical?.source}>{en ? "Visitor listing" : "Profil wisata"}</a></p>
+        </>}
         <h2>{en ? "Visitor reviews" : "Ulasan pengunjung"}</h2>
         {rating && <p>
           <strong>{rating.score.toLocaleString(lang, { minimumFractionDigits: 1 })}/5</strong>
@@ -114,6 +182,8 @@ const oldGuides = [
           {" · "}<time datetime="2026-12-08">{en ? "Accessed 8 December 2026" : "Diakses 8 Desember 2026"}</time>
         </p>}
         <p><a href={map}>{en ? "See the place listing and current reviews on Google Maps" : "Lihat tempat dan ulasan terbaru di Google Maps"}</a></p>
+        <h2>{en ? "Address and map" : "Alamat dan peta"}</h2>
+        <p>{displayAddress(place.address)} · <a href={searchTarget}>{en ? "Open destination search" : "Buka pencarian lokasi"}</a></p>
         <h2>{en ? "More places to visit" : "Lanjutkan perjalanan"}</h2>
         {typeof stop === "number" && stop >= 0 && <p>
           {stop > 0 && <a href={stopLink(oldTownWalk[stop - 1].slug)}>← {oldTownWalk[stop - 1][lang]}</a>}
@@ -123,7 +193,7 @@ const oldGuides = [
         <ul>{related.map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}</ul>
         <p><a href={directory}>{label}</a></p>
         <h2>{en ? "Frequently asked questions" : "Tanya jawab"}</h2>
-        {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+        {[...faq, ...(copy?.faq ?? []), ...(plan ? [plan.faq] : [])].map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
         <h2>{en ? "Source" : "Sumber"}</h2>
         <p><a href={place.source}>{en ? "Tourism or government reference" : "Rujukan pariwisata atau pemerintah"}</a></p>
       </> : <>
@@ -138,7 +208,7 @@ const oldGuides = [
           {places.filter(item => item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a></li>)}
         </ul>
         <h2>{en ? "Trips farther afield in Bengkulu Province" : "Perjalanan lintas kabupaten di Provinsi Bengkulu"}</h2>
-        <ul>{places.filter(item => !item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a> · {item.address}</li>)}</ul>
+        <ul>{places.filter(item => !item.address.includes("Kota Bengkulu")).map(item => <li><a href={directory + item.slug + "/"}>{item[lang]}</a> · {displayAddress(item.address)}</li>)}</ul>
       </>}
     </article></section>
   </main>
